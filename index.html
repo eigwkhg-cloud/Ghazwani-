@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090812"><title>GHAZWAN HUB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-card">
+      <div class="brand-mark">GH<span>✦</span></div>
+      <div class="eyebrow" data-i18n="welcomeTag">منصة اللاعبين</div>
+      <h1 data-i18n="welcome">مرحباً بك في GHAZWAN HUB</h1>
+      <p class="muted" data-i18n="authIntro">سجّل الدخول أو أنشئ حساباً للوصول إلى المنصة.</p>
+      <div class="auth-tabs"><button class="tab active" id="login-tab" data-i18n="login">تسجيل الدخول</button><button class="tab" id="signup-tab" data-i18n="signup">إنشاء حساب</button></div>
+      <form id="auth-form">
+        <label><span data-i18n="email">البريد الإلكتروني</span><input id="email" type="email" autocomplete="email" required placeholder="name@example.com"></label>
+        <label><span data-i18n="password">كلمة المرور</span><input id="password" type="password" minlength="6" autocomplete="current-password" required placeholder="••••••••"></label>
+        <button class="primary full" id="auth-submit" type="submit" data-i18n="login">تسجيل الدخول</button>
+      </form>
+      <p id="auth-message" class="message" aria-live="polite"></p>
+      <div class="auth-foot"><span data-i18n="secureNote">حسابات آمنة عبر Supabase بعد إعداد المشروع.</span><button class="lang-toggle" id="auth-lang">EN</button></div>
+    </div>
+  </div>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark small">GH<span>✦</span></span><span>GHAZWAN<small>HUB</small></span></a>
+      <div class="side-label" data-i18n="workspace">مساحة المنصة</div>
+      <nav id="side-nav">
+        <button class="nav-item active" data-page="home"><b>⌂</b><span data-i18n="home">الرئيسية</span></button>
+        <button class="nav-item" data-page="games"><b>◈</b><span data-i18n="games">الألعاب</span></button>
+        <button class="nav-item" data-page="news"><b>▤</b><span data-i18n="news">الأخبار</span></button>
+        <button class="nav-item" data-page="tools"><b>⌘</b><span data-i18n="tools">الأدوات</span></button>
+        <button class="nav-item" data-page="community"><b>◎</b><span data-i18n="community">المجتمع</span></button>
+        <button class="nav-item" data-page="profile"><b>♙</b><span data-i18n="profile">حسابي</span></button>
+      </nav>
+      <div class="sidebar-bottom"><div class="online-dot"></div><span data-i18n="hubOnline">المنصة جاهزة</span><button id="logout" class="logout" data-i18n="logout">خروج</button></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><button class="mobile-brand" id="menu-toggle">☰ <strong>GHAZWAN HUB</strong></button><div class="breadcrumb" id="breadcrumb">الرئيسية</div><div class="top-actions"><button class="icon-btn" id="lang-toggle">EN</button><div class="avatar" id="user-avatar">G</div></div></header>
+      <section class="content">
+        <div id="page-home" class="page active">
+          <div class="hero">
+            <div class="hero-copy"><div class="eyebrow"><span class="spark">✦</span> <span data-i18n="heroEyebrow">عالمك للألعاب يبدأ هنا</span></div><h1><span data-i18n="heroTitleA">اكتشف عالم</span><br><em>GHAZWAN HUB</em></h1><p data-i18n="heroDesc">وجهتك للألعاب، أخبار اللاعبين، الأدوات والمجتمع في تجربة واحدة.</p><button class="primary" data-goto="games" data-i18n="explore">استكشف الألعاب <span>↗</span></button></div>
+            <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="core-logo">GH<span>✦</span></div><div class="float-chip chip-one">ROBLOX</div><div class="float-chip chip-two">GAMING</div><div class="float-chip chip-three">TOOLS</div></div>
+          </div>
+          <div class="section-head"><div><div class="eyebrow" data-i18n="quickAccess">وصول سريع</div><h2 data-i18n="discover">استكشف المنصة</h2></div><span class="subtle" data-i18n="hubEdition">GHAZWAN HUB / 01</span></div>
+          <div class="feature-grid">
+            <article class="feature-card purple" data-open="games"><div class="feature-icon">◈</div><h3 data-i18n="games">الألعاب</h3><p data-i18n="gamesDesc">اكتشف ألعاباً تستحق التجربة.</p><span class="card-arrow">↗</span></article>
+            <article class="feature-card" data-open="news"><div class="feature-icon">▤</div><h3 data-i18n="news">الأخبار</h3><p data-i18n="newsDesc">تابع آخر التحديثات والمستجدات.</p><span class="card-arrow">↗</span></article>
+            <article class="feature-card" data-open="tools"><div class="feature-icon">⌘</div><h3 data-i18n="tools">الأدوات</h3><p data-i18n="toolsDesc">أدوات بسيطة ومجانية للاعبين.</p><span class="card-arrow">↗</span></article>
+            <article class="feature-card" data-open="community"><div class="feature-icon">◎</div><h3 data-i18n="community">المجتمع</h3><p data-i18n="communityDesc">مساحة لمشاركة الاهتمامات.</p><span class="card-arrow">↗</span></article>
+          </div>
+          <div class="section-head"><div><div class="eyebrow" data-i18n="spotlight">مختارة لك</div><h2 data-i18n="featuredGames">ألعاب مميزة</h2></div><button class="text-button" data-goto="games" data-i18n="viewAll">عرض الكل ↗</button></div>
+          <div class="game-grid">
+            <article class="game-card"><div class="game-cover cover-1"><span>R</span></div><div class="game-info"><h3>Roblox</h3><p data-i18n="robloxDesc">منصة ألعاب وتجارب متنوعة</p><a href="https://www.roblox.com/" target="_blank" rel="noopener" data-i18n="visitGame">زيارة اللعبة ↗</a></div></article>
+            <article class="game-card"><div class="game-cover cover-2"><span>◇</span></div><div class="game-info"><h3 data-i18n="discoverGames">اكتشف ألعاباً جديدة</h3><p data-i18n="addGamesDesc">أضف ألعابك المفضلة إلى قائمتك.</p><button class="small-button" data-goto="games" data-i18n="browse">تصفح</button></div></article>
+            <article class="game-card"><div class="game-cover cover-3"><span>GH</span></div><div class="game-info"><h3 data-i18n="yourCollection">مجموعتك</h3><p data-i18n="collectionDesc">احتفظ بروابط ألعابك هنا.</p><button class="small-button" data-goto="profile" data-i18n="myProfile">ملفي</button></div></article>
+          </div>
+        </div>
+
+        <div id="page-games" class="page">
+          <div class="page-title"><div class="eyebrow">GAMES / 01</div><h1 data-i18n="games">الألعاب</h1><p data-i18n="gamesIntro">مساحة لاكتشاف ألعابك المفضلة وتنظيمها.</p></div>
+          <div class="toolbar"><input id="game-search" data-placeholder="searchGames" placeholder="ابحث عن لعبة..."><select id="game-filter"><option value="all" data-i18n="allGames">كل الألعاب</option><option value="roblox">Roblox</option><option value="other" data-i18n="other">أخرى</option></select></div>
+          <div class="game-grid" id="games-list"></div>
+          <p class="hint" data-i18n="gamesHint">هذه قائمة بداية تجريبية؛ يمكنك إضافة ألعابك من ملف البيانات لاحقاً.</p>
+        </div>
+
+        <div id="page-news" class="page">
+          <div class="page-title"><div class="eyebrow">NEWS / 02</div><h1 data-i18n="news">الأخبار</h1><p data-i18n="newsIntro">مساحة لمتابعة أخبار الألعاب والتحديثات.</p></div>
+          <div class="empty-panel"><div class="empty-icon">▤</div><h2 data-i18n="comingNews">الأخبار قادمة</h2><p data-i18n="newsEmpty">ستظهر هنا الأخبار التي تنشرها من لوحة الإدارة عند إضافتها.</p></div>
+        </div>
+
+        <div id="page-tools" class="page">
+          <div class="page-title"><div class="eyebrow">TOOLS / 03</div><h1 data-i18n="tools">الأدوات</h1><p data-i18n="toolsIntro">أدوات خفيفة تساعدك في صناعة محتوى الألعاب.</p></div>
+          <div class="tools-grid">
+            <article class="tool-card"><div class="feature-icon">Aa</div><h3 data-i18n="nameTool">مولّد الأسماء</h3><p data-i18n="nameToolDesc">اكتب اسماً وشاهد اقتراحات مزخرفة.</p><input id="name-input" placeholder="GHAZWAN"><button class="primary" id="generate-name" data-i18n="generate">إنشاء اقتراحات</button><div id="name-results" class="results"></div></article>
+            <article class="tool-card"><div class="feature-icon">▧</div><h3 data-i18n="imageTool">معلومات الصورة</h3><p data-i18n="imageToolDesc">اعرف أبعاد وحجم أي صورة من جهازك.</p><input type="file" id="image-file" accept="image/*"><div id="image-info" class="results"></div></article>
+          </div>
+        </div>
+
+        <div id="page-community" class="page">
+          <div class="page-title"><div class="eyebrow">COMMUNITY / 04</div><h1 data-i18n="community">المجتمع</h1><p data-i18n="communityIntro">مساحة آمنة ومحترمة للاعبين.</p></div>
+          <div class="empty-panel"><div class="empty-icon">◎</div><h2 data-i18n="communitySoon">المجتمع قيد التجهيز</h2><p data-i18n="communityEmpty">سيتم تفعيل المنشورات والتعليقات بعد إعداد قاعدة البيانات والإشراف.</p></div>
+        </div>
+
+        <div id="page-profile" class="page">
+          <div class="page-title"><div class="eyebrow">PROFILE / 05</div><h1 data-i18n="profile">حسابي</h1><p data-i18n="profileIntro">معلومات حسابك في GHAZWAN HUB.</p></div>
+          <div class="profile-card"><div class="profile-avatar" id="profile-avatar">G</div><div><h2 id="profile-email">—</h2><p class="muted" data-i18n="member">عضو في GHAZWAN HUB</p></div></div>
+          <div class="notice"><strong data-i18n="profileNoteTitle">ملاحظة الخصوصية</strong><p data-i18n="profileNote">لا تشارك كلمة مرورك مع أي شخص. استخدم بريداً إلكترونياً يمكنك الوصول إليه.</p></div>
+        </div>
+      </section>
+      <footer><span>© 2026 GHAZWAN HUB</span><span data-i18n="footerText">صُنع بشغف للاعبين</span></footer>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script><script src="app.js"></script>
+</body></html>
